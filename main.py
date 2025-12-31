@@ -10,4 +10,5 @@ df = pd.read_csv('Ecommerce Customers')
 print(df.describe())
 
 sns.jointplot(x='Time on Website', y='Yearly Amount Spent', data=df)
+plt.show()
 

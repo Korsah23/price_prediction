@@ -30,6 +30,10 @@ author = "agent"
 task = "workflow.run"
 args = "Main Script"
 
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Run Plots"
+
 [[workflows.workflow]]
 name = "Main Script"
 author = "agent"
@@ -40,3 +44,14 @@ args = "python main.py"
 
 [workflows.workflow.metadata]
 outputType = "console"
+
+[[workflows.workflow]]
+name = "Run Plots"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python main.py"
+
+[workflows.workflow.metadata]
+outputType = "vnc"
