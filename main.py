@@ -23,17 +23,23 @@ df = pd.read_csv('Ecommerce Customers')
 X = df[[ 'Length of Membership', 'Time on App', 'Time on Website', 'Avg. Session Length']]
 y = df['Yearly Amount Spent']
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=101)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=12)
 
 # Create and train the linear regression model
 lm = LinearRegression()
 lm.fit(X_train, y_train)
-print("Coefficients:", lm.coef_)
+#print("Coefficients:", lm.coef_)
 
 # Make predictions on the test set
 predictions = lm.predict(X_test)
+#print(predictions)
 
 # Evaluate the model
 print('MAE:', mean_absolute_error(y_test, predictions))
 print('MSE:', mean_squared_error(y_test, predictions))
 print('RMSE:', np.sqrt(mean_squared_error(y_test, predictions)))
+
+#sns.scatterplot(x=y_test, y=predictions)
+#plt.xlabel('Y Test (True Value)')
+#plt.ylabel('Predicted Y')
+#plt.show()
